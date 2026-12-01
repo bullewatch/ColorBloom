@@ -720,6 +720,11 @@ function App() {
   const [canScrollUp, setCanScrollUp] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(false);
 
+  // Category management & drag-and-drop state for admin
+  const [isCatEditMode, setIsCatEditMode] = useState(false);
+  const [draggedCat, setDraggedCat] = useState(null);
+  const [dragOverTargetId, setDragOverTargetId] = useState(null);
+
   const checkSidebarScroll = () => {
     const el = catPlanksRef.current;
     if (!el) return;
@@ -1108,11 +1113,6 @@ function App() {
       setQuickCatSubmitting(false);
     }
   }
-
-  // Category management & drag-and-drop state for admin
-  const [isCatEditMode, setIsCatEditMode] = useState(false);
-  const [draggedCat, setDraggedCat] = useState(null);
-  const [dragOverTargetId, setDragOverTargetId] = useState(null);
 
   async function saveCategories(newList) {
     setCategoriesList(newList);
